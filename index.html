@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hendri Lanova</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section id="loginScreen" class="login-screen">
+    <div class="login-backdrop"></div>
+    <div class="login-card">
+      <h1>Hendri Lanova</h1>
+      <form id="loginForm" class="login-form">
+        <div class="field-group">
+          <label for="passcodeInput">Kunci Akses</label>
+          <input id="passcodeInput" type="password" autocomplete="off" placeholder="Masukkan kunci akses" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Masuk</button>
+        <p id="loginNotice" class="login-notice"></p>
+      </form>
+    </div>
+  </section>
+
+  <div id="appLayout" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <button type="button" id="profileBtn" class="brand-avatar-btn" title="Profil">
+          <img id="profileAvatarImg" class="profile-avatar-img is-hidden" alt="Logo LFC" />
+          <span class="profile-avatar-fallback">HL</span>
+        </button>
+        <div>
+          <div class="brand-name">Hendri Lanova</div>
+          <div id="topbarClock" class="topbar-sub">00:00:00</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <span id="todayDate" class="date-pill">-</span>
+        <button type="button" id="themeToggleBtn" class="btn btn-sm">Mode Gelap</button>
+        <button type="button" id="lockBtn" class="btn btn-sm btn-danger">Kunci</button>
+      </div>
+    </header>
+
+    <nav class="top-nav">
+      <button type="button" class="nav-pill active" data-page="dashboard">Beranda</button>
+      <button type="button" class="nav-pill" data-page="daily">
+        Harian <span id="badgeDaily" class="nav-badge">0</span>
+      </button>
+      <button type="button" class="nav-pill" data-page="notes">
+        Catatan <span id="badgeNotes" class="nav-badge">0</span>
+      </button>
+      <button type="button" class="nav-pill" data-page="alarm">
+        Alarm <span id="badgeAlarm" class="nav-badge">0</span>
+      </button>
+      <button type="button" class="nav-pill" data-page="tools">Alat</button>
+      <button type="button" class="nav-pill" data-page="lfc">
+        Liverpool <span id="badgeLfc" class="nav-badge">0</span>
+      </button>
+    </nav>
+
+    <div id="alarmBanner" class="alarm-banner hidden">
+      <div>
+        <strong id="alarmBannerTitle">ALARM</strong>
+        <span id="alarmBannerTime"></span>
+      </div>
+      <button type="button" id="dismissAlarmBtn" class="btn btn-sm btn-outline-light">Hentikan</button>
+    </div>
+
+    <div id="lfcNotifBanner" class="alarm-banner lfc-notif-banner hidden">
+      <div>
+        <strong id="lfcNotifTitle">Info Liverpool FC</strong>
+        <span id="lfcNotifText"></span>
+      </div>
+      <button type="button" id="dismissLfcNotifBtn" class="btn btn-sm btn-outline-light">Tutup</button>
+    </div>
+
+    <main class="content-wrap">
+      <!-- BERANDA -->
+      <section id="page-dashboard" class="page-section active">
+        <div class="center-hero-card">
+          <h2 class="center-hero-title">Hendri Lanova</h2>
+
+          <div id="centerPhotoFrame" class="center-photo-frame">
+            <img id="featuredPhotoPreview" alt="Foto utama" />
+          </div>
+
+          <div id="photoCropControls" class="photo-crop-panel hidden">
+            <div class="crop-zoom-row">
+              <label for="cropZoomSlider">Zoom</label>
+              <input id="cropZoomSlider" type="range" min="1" max="3" step="0.05" value="1" />
+              <span id="cropZoomVal" class="crop-zoom-val">1.0x</span>
+            </div>
+            <div class="form-buttons" style="justify-content:center;">
+              <button type="button" id="cropFlipBtn" class="btn btn-sm">Balik</button>
+              <button type="button" id="cropResetBtn" class="btn btn-sm">Reset</button>
+              <button type="button" id="cropCancelBtn" class="btn btn-sm btn-danger">Batal</button>
+              <button type="button" id="cropSaveBtn" class="btn btn-sm btn-primary">Simpan Foto</button>
+            </div>
+          </div>
+
+          <div class="center-action-row">
+            <label class="btn btn-icon" for="pickCenterPhotoInput" title="Ganti Foto">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+            </label>
+            <input id="pickCenterPhotoInput" type="file" accept="image/*" class="hidden" />
+
+            <button type="button" id="camIconTriggerBtn" class="btn btn-icon" title="Kamera / Ambil Foto">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+            </button>
+
+            <button type="button" id="camOnOffBtn" class="btn btn-icon" title="Nyalakan / Matikan Kamera">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+                <line x1="12" y1="2" x2="12" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+
+          <div id="dashCamPanel" class="dash-cam-box hidden">
+            <div class="camera-stage">
+              <video id="dashCameraVideo" class="camera-mirror" autoplay playsinline muted></video>
+            </div>
+            <canvas id="dashCameraCanvas" class="hidden"></canvas>
+          </div>
+        </div>
+
+        <div id="dashboardStatsGrid" class="stats-grid"></div>
+      </section>
+
+      <!-- HARIAN -->
+      <section id="page-daily" class="page-section">
+        <div class="full-two-col">
+          <div class="panel-card full-panel">
+            <div class="calendar-top">
+              <h3 id="calendarMonthTitle">Kalender</h3>
+              <span id="checkinDayLabel" class="checkin-badge">-</span>
+            </div>
+            <div id="calendarGrid" class="calendar-grid"></div>
+          </div>
+
+          <div class="panel-card full-panel">
+            <h3>Check-in Harian</h3>
+            <div class="field-group checkin-mood-row">
+              <label for="dailyMoodInput">Mood / Catatan Singkat</label>
+              <input id="dailyMoodInput" type="text" placeholder="Contoh: Fokus & produktif" />
+            </div>
+
+            <div class="sub-block-title">Ibadah</div>
+            <div id="prayerChecklist" class="checklist-box" style="margin-bottom:14px;"></div>
+
+            <div class="sub-block-title">Target Sehat</div>
+            <form id="healthAddForm" class="inline-form" style="margin-bottom:10px;">
+              <input id="healthNewInput" type="text" placeholder="Tambah target..." required />
+              <button type="submit" class="btn btn-primary btn-sm">Tambah</button>
+            </form>
+            <div id="healthChecklist" class="checklist-box"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATATAN -->
+      <section id="page-notes" class="page-section">
+        <div class="notes-vertical-stack">
+          <div class="panel-card">
+            <h3>Tulis Catatan</h3>
+            <form id="noteForm">
+              <input id="noteEditId" type="hidden" />
+              <div class="field-group">
+                <label for="noteTitle">Judul</label>
+                <input id="noteTitle" type="text" placeholder="Judul catatan" required />
+              </div>
+              <div class="field-group">
+                <label for="noteContent">Isi</label>
+                <textarea id="noteContent" placeholder="Tulis catatan di sini..." required></textarea>
+              </div>
+              <div class="form-buttons">
+                <button type="submit" class="btn btn-primary">Simpan</button>
+                <button type="button" id="cancelNoteEditBtn" class="btn hidden">Batal Ubah</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <div class="toolbar-row">
+              <input id="noteSearch" type="text" placeholder="Cari catatan..." />
+            </div>
+            <div id="notesList" class="stack-list"></div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Hasil Kamera</h3>
+            <div id="mirrorPhotosList" class="mirror-gallery-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ALARM -->
+      <section id="page-alarm" class="page-section">
+        <div class="full-two-col">
+          <div class="panel-card full-panel device-clock-card">
+            <h3>Jam & Stopwatch</h3>
+            <div id="bigDeviceClock" class="big-clock-digits">00:00:00</div>
+            <div id="bigDeviceDate" class="big-clock-date">-</div>
+            <div class="stopwatch-box">
+              <div id="stopwatchDisplay" class="stopwatch-digits">00:00.0</div>
+              <div class="form-buttons" style="justify-content:center;">
+                <button type="button" id="swStartBtn" class="btn btn-primary btn-sm">Mulai</button>
+                <button type="button" id="swResetBtn" class="btn btn-sm">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card full-panel">
+            <h3>Atur Alarm</h3>
+            <form id="alarmForm" style="margin-bottom:14px;">
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="alarmTimeInput">Waktu</label>
+                  <input id="alarmTimeInput" type="time" required />
+                </div>
+                <div class="field-group">
+                  <label for="alarmLabelInput">Label</label>
+                  <input id="alarmLabelInput" type="text" placeholder="Bangun / Sholat" required />
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="alarmAudioFileInput">Suara Alarm (Opsional, maks ~350 KB)</label>
+                <input id="alarmAudioFileInput" type="file" accept="audio/*" />
+                <p id="selectedAudioName" class="helper-note">Bawaan</p>
+              </div>
+              <div class="form-buttons">
+                <button type="submit" class="btn btn-primary btn-sm">Simpan Alarm</button>
+                <button type="button" id="testSoundBtn" class="btn btn-sm">Tes Suara</button>
+                <button type="button" id="stopTestSoundBtn" class="btn btn-sm">Stop</button>
+              </div>
+            </form>
+            <div id="alarmList" class="stack-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ALAT -->
+      <section id="page-tools" class="page-section">
+        <div class="tools-grid">
+          <div class="panel-card">
+            <h3>Bookmark Link</h3>
+            <form id="bookmarkForm" style="margin-bottom:10px;">
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="bmTitleInput">Judul</label>
+                  <input id="bmTitleInput" type="text" placeholder="Nama link" required />
+                </div>
+                <div class="field-group">
+                  <label for="bmCatInput">Kategori</label>
+                  <input id="bmCatInput" type="text" placeholder="Umum / TKJ / Bola" />
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="bmUrlInput">URL</label>
+                <input id="bmUrlInput" type="text" placeholder="https://..." required />
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Simpan Link</button>
+            </form>
+            <input id="bmSearchInput" type="text" placeholder="Cari link..." style="margin-bottom:10px;" />
+            <div id="bookmarkList" class="stack-list"></div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Subnetting CIDR & Konverter Data</h3>
+            <div class="inline-form" style="margin-bottom:10px;">
+              <input id="cidrInput" type="text" value="192.168.10.1/26" placeholder="192.168.1.1/24" />
+              <button type="button" id="calcCidrBtn" class="btn btn-primary btn-sm">Hitung</button>
+            </div>
+            <div id="cidrResultBox" class="tool-output-box"></div>
+            <hr class="tool-divider" />
+            <div class="field-row">
+              <div class="field-group">
+                <label for="dataSizeInput">Ukuran Data</label>
+                <input id="dataSizeInput" type="number" value="10" min="0" step="any" />
+              </div>
+              <div class="field-group">
+                <label for="dataUnitSelect">Satuan</label>
+                <select id="dataUnitSelect">
+                  <option value="B">B</option>
+                  <option value="KB">KB</option>
+                  <option value="MB" selected>MB</option>
+                  <option value="GB">GB</option>
+                  <option value="TB">TB</option>
+                </select>
+              </div>
+            </div>
+            <div id="dataConvertBox" class="tool-output-box"></div>
+          </div>
+
+          <div class="panel-card">
+            <h3>QR Code Generator</h3>
+            <div class="field-group">
+              <label for="qrModeSelect">Mode</label>
+              <select id="qrModeSelect">
+                <option value="text">Teks / Link</option>
+                <option value="wifi">Wi-Fi</option>
+              </select>
+            </div>
+            <div id="qrTextGroup" class="field-group">
+              <label for="qrTextInput">Teks atau URL</label>
+              <input id="qrTextInput" type="text" placeholder="https://hendri-lanova.web" />
+            </div>
+            <div id="qrWifiGroup" class="hidden">
+              <div class="field-group">
+                <label for="qrWifiSsid">SSID</label>
+                <input id="qrWifiSsid" type="text" placeholder="Nama Wi-Fi" />
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="qrWifiEnc">Keamanan</label>
+                  <select id="qrWifiEnc">
+                    <option value="WPA">WPA/WPA2</option>
+                    <option value="WEP">WEP</option>
+                    <option value="nopass">Tanpa Password</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="qrWifiPass">Password</label>
+                  <input id="qrWifiPass" type="text" placeholder="Password Wi-Fi" />
+                </div>
+              </div>
+            </div>
+            <div class="qr-stage" style="margin-bottom:10px;">
+              <canvas id="qrCanvas" width="220" height="220"></canvas>
+            </div>
+            <div class="form-buttons">
+              <button type="button" id="generateQrBtn" class="btn btn-primary btn-sm">Buat QR</button>
+              <button type="button" id="downloadQrBtn" class="btn btn-sm">Unduh PNG</button>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Color Picker & Palette</h3>
+            <div class="field-row">
+              <div class="field-group">
+                <label for="colorPickerInput">Pilih Warna</label>
+                <input id="colorPickerInput" class="color-input-box" type="color" value="#c8102e" />
+              </div>
+              <div class="field-group">
+                <label for="colorHexInput">HEX</label>
+                <input id="colorHexInput" type="text" value="#c8102e" />
+              </div>
+            </div>
+            <div id="colorCodesBox" class="tool-output-box" style="margin-bottom:10px;"></div>
+            <div id="paletteSwatches" class="palette-grid"></div>
+            <p id="paletteNotice" class="helper-note"></p>
+          </div>
+
+          <div class="panel-card">
+            <h3>Roda Keputusan</h3>
+            <form id="wheelAddForm" class="inline-form" style="margin-bottom:10px;">
+              <input id="wheelOptionInput" type="text" placeholder="Tambah pilihan..." required />
+              <button type="submit" class="btn btn-primary btn-sm">Tambah</button>
+            </form>
+            <div id="wheelChips" class="chips-wrap"></div>
+            <div class="wheel-stage">
+              <div class="wheel-pointer">▼</div>
+              <canvas id="wheelCanvas" width="240" height="240"></canvas>
+            </div>
+            <button type="button" id="spinWheelBtn" class="btn btn-primary btn-full btn-sm">Putar Roda</button>
+            <div id="wheelResultText" class="wheel-result"></div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Typing Test Mini</h3>
+            <div class="form-buttons" style="margin-bottom:10px;">
+              <select id="typingDurationSelect" style="width:auto;">
+                <option value="15">15 Detik</option>
+                <option value="30" selected>30 Detik</option>
+                <option value="60">60 Detik</option>
+              </select>
+              <button type="button" id="restartTypingBtn" class="btn btn-sm">Ulang</button>
+            </div>
+            <div class="stats-mini-row">
+              <span>Sisa: <strong id="typingTimeLeft">30s</strong></span>
+              <span>WPM: <strong id="typingWpm">0</strong></span>
+              <span>Akurasi: <strong id="typingAccuracy">100%</strong></span>
+            </div>
+            <div id="typingTargetText" class="typing-target" style="margin-bottom:10px;"></div>
+            <textarea id="typingInputBox" style="min-height:90px;" placeholder="Mulai ketik teks di atas..."></textarea>
+          </div>
+
+          <div class="panel-card tools-span-full">
+            <h3>Konverter Gambar & Pembuat PDF</h3>
+            <div class="full-two-col">
+              <div>
+                <div class="field-group">
+                  <label for="imgConvertFileInput">Pilih Gambar</label>
+                  <input id="imgConvertFileInput" type="file" accept="image/*" />
+                </div>
+                <div class="field-row">
+                  <div class="field-group">
+                    <label for="imgMaxWidthInput">Lebar Maks (px)</label>
+                    <input id="imgMaxWidthInput" type="number" value="1080" />
+                  </div>
+                  <div class="field-group">
+                    <label for="imgQualityInput">Kualitas (0.1 - 1.0)</label>
+                    <input id="imgQualityInput" type="number" value="0.75" min="0.1" max="1" step="0.05" />
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="imgTargetFormatSelect">Format Tujuan</label>
+                  <select id="imgTargetFormatSelect">
+                    <option value="image/jpeg">JPG / JPEG</option>
+                    <option value="image/webp">WebP</option>
+                    <option value="image/png">PNG</option>
+                  </select>
+                </div>
+                <div class="form-buttons">
+                  <button type="button" id="convertImgBtn" class="btn btn-primary btn-sm">Konversi</button>
+                  <a id="downloadConvertedImgBtn" class="btn btn-sm hidden">Unduh Hasil</a>
+                </div>
+                <p id="imgConvertInfo" class="helper-note"></p>
+              </div>
+
+              <div>
+                <div class="field-group">
+                  <label for="pdfImagesInput">Pilih Gambar untuk PDF (opsional)</label>
+                  <input id="pdfImagesInput" type="file" accept="image/*" multiple />
+                </div>
+                <div class="field-group">
+                  <label for="pdfTextInput">Teks untuk PDF (opsional)</label>
+                  <textarea id="pdfTextInput" style="min-height:110px;" placeholder="Tulis teks yang ingin dijadikan PDF..."></textarea>
+                </div>
+                <button type="button" id="generatePdfBtn" class="btn btn-primary btn-sm">Buat & Unduh PDF</button>
+                <p id="pdfStatusInfo" class="helper-note"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIVERPOOL FC -->
+      <section id="page-lfc" class="page-section">
+        <div class="panel-card">
+          <div class="lfc-header-row">
+            <h3 style="margin:0;">Liverpool FC Hub (2026/27)</h3>
+            <div class="form-buttons" style="margin:0;">
+              <button type="button" id="lfcNotifPermBtn" class="btn btn-sm">Aktifkan Notif</button>
+              <button type="button" id="lfcCheckUpdateBtn" class="btn btn-primary btn-sm">Cek Update</button>
+            </div>
+          </div>
+
+          <div class="sub-nav">
+            <button type="button" class="sub-nav-pill active" data-lfc-tab="profile">Profil & Trofi</button>
+            <button type="button" class="sub-nav-pill" data-lfc-tab="schedule">Jadwal & Hasil</button>
+            <button type="button" class="sub-nav-pill" data-lfc-tab="standings">Klasemen</button>
+            <button type="button" class="sub-nav-pill" data-lfc-tab="squad">Skuad & Berita</button>
+          </div>
+
+          <div id="lfc-tab-profile" class="lfc-subpanel active">
+            <div class="lfc-toolbar">
+              <input id="lfcProfileSearch" type="text" placeholder="Cari profil atau trofi..." style="max-width:260px;" />
+              <button type="button" id="lfcCompactTableBtn" class="btn btn-sm">Mode Ringkas</button>
+            </div>
+            <div id="lfcHighlightBox" class="tool-output-box" style="margin-bottom:12px;">Klik baris tabel untuk melihat detail.</div>
+            <div class="table-scroll" style="margin-bottom:14px;">
+              <table class="lfc-table">
+                <thead><tr><th>Info</th><th>Detail</th></tr></thead>
+                <tbody id="lfcProfileTableBody"></tbody>
+              </table>
+            </div>
+            <div class="table-scroll">
+              <table class="lfc-table">
+                <thead><tr><th>Kompetisi</th><th>Jumlah</th><th>Catatan</th></tr></thead>
+                <tbody id="lfcTrophiesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="lfc-tab-schedule" class="lfc-subpanel">
+            <div class="lfc-toolbar">
+              <div class="form-buttons" style="margin:0;">
+                <button type="button" class="btn btn-sm btn-primary lfc-sched-filter" data-sched-filter="all">Semua</button>
+                <button type="button" class="btn btn-sm btn-outline lfc-sched-filter" data-sched-filter="upcoming">Akan Datang</button>
+                <button type="button" class="btn btn-sm btn-outline lfc-sched-filter" data-sched-filter="done">Selesai</button>
+              </div>
+              <input id="lfcScheduleSearch" type="text" placeholder="Cari lawan / kompetisi..." style="max-width:240px;" />
+            </div>
+            <div id="lfcMatchDetailBox" class="tool-output-box" style="margin-bottom:12px;">Klik baris laga untuk melihat lokasi & detail.</div>
+            <div class="table-scroll">
+              <table class="lfc-table">
+                <thead><tr><th>Tanggal</th><th>Kompetisi</th><th>Pertandingan</th><th>Waktu / Skor</th><th>Status</th></tr></thead>
+                <tbody id="lfcScheduleTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="lfc-tab-standings" class="lfc-subpanel">
+            <div class="lfc-toolbar">
+              <div class="form-buttons" style="margin:0;">
+                <button type="button" class="btn btn-sm btn-primary lfc-league-filter" data-league-view="both">Semua</button>
+                <button type="button" class="btn btn-sm btn-outline lfc-league-filter" data-league-view="pl">Premier League</button>
+                <button type="button" class="btn btn-sm btn-outline lfc-league-filter" data-league-view="ucl">UCL</button>
+              </div>
+              <div class="form-buttons" style="margin:0;">
+                <input id="lfcStandingsSearch" type="text" placeholder="Cari klub..." style="max-width:180px;" />
+                <button type="button" id="lfcResetStandingsBtn" class="btn btn-sm">Reset Simulasi</button>
+              </div>
+            </div>
+
+            <div id="lfcPlBlock" style="margin-bottom:16px;">
+              <h4>Premier League</h4>
+              <div class="table-scroll">
+                <table class="lfc-table standings-table">
+                  <thead><tr><th>#</th><th>Klub</th><th>M</th><th>M</th><th>S</th><th>K</th><th>GM</th><th>GK</th><th>SG</th><th>Poin</th><th>Sim</th></tr></thead>
+                  <tbody id="lfcPlStandingsBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="lfcUclBlock">
+              <h4>Liga Champions UEFA</h4>
+              <div class="table-scroll">
+                <table class="lfc-table standings-table">
+                  <thead><tr><th>#</th><th>Klub</th><th>M</th><th>M</th><th>S</th><th>K</th><th>GM</th><th>GK</th><th>SG</th><th>Poin</th><th>Sim</th></tr></thead>
+                  <tbody id="lfcUclStandingsBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="lfc-tab-squad" class="lfc-subpanel">
+            <div class="lfc-toolbar">
+              <div class="form-buttons" style="margin:0;">
+                <button type="button" class="btn btn-sm btn-primary lfc-form-btn" data-formation="4-3-3">4-3-3</button>
+                <button type="button" class="btn btn-sm btn-outline lfc-form-btn" data-formation="4-2-3-1">4-2-3-1</button>
+              </div>
+            </div>
+            <div id="lfcPitchBoard" class="pitch-board" style="margin-bottom:12px;">
+              <div class="pitch-center-line"></div>
+              <div class="pitch-center-circle"></div>
+              <div id="pitchRowLine1" class="pitch-row"></div>
+              <div id="pitchRowLine2" class="pitch-row"></div>
+              <div id="pitchRowLine3" class="pitch-row"></div>
+              <div id="pitchRowGk" class="pitch-row"></div>
+            </div>
+            <div id="pitchPlayerDetail" class="tool-output-box" style="margin-bottom:16px;">Klik pemain di lapangan untuk melihat posisi.</div>
+
+            <div class="lfc-toolbar">
+              <div class="form-buttons" style="margin:0;">
+                <button type="button" class="btn btn-sm btn-primary lfc-news-filter" data-news-cat="all">Semua</button>
+                <button type="button" class="btn btn-sm btn-outline lfc-news-filter" data-news-cat="Pertandingan">Pertandingan</button>
+                <button type="button" class="btn btn-sm btn-outline lfc-news-filter" data-news-cat="Klub">Klub</button>
+                <button type="button" class="btn btn-sm btn-outline lfc-news-filter" data-news-cat="Skuad">Skuad</button>
+              </div>
+            </div>
+            <div id="lfcNewsList" class="stack-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FLOATING BALL -->
+    <div id="lfcFloatingBall" class="lfc-floating-ball">
+      <div class="lfc-ball-badge">LFC</div>
+      <div id="lfcBallScore" class="lfc-ball-score">LIV vs TOT</div>
+      <div id="lfcBallMeta" class="lfc-ball-meta">00:30 WIB</div>
+      <div class="lfc-ball-actions">
+        <button type="button" id="lfcBallToggleDetailBtn" class="lfc-ball-mini-btn">Ringkas</button>
+        <button type="button" id="lfcPopoutBtn" class="lfc-ball-mini-btn">Pop-out</button>
+      </div>
+    </div>
+
+    <!-- MODAL PROFIL -->
+    <div id="profileModal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3>Profil</h3>
+          <button type="button" id="closeProfileModalBtn" class="btn btn-sm">Tutup</button>
+        </div>
+        <div class="profile-plain-list">
+          <div class="profile-plain-item">
+            <span class="profile-plain-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <span>Hendri Lanova</span>
+          </div>
+          <div class="profile-plain-item">
+            <span class="profile-plain-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </span>
+            <span>@hndrii88</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Compat & jsPDF -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
